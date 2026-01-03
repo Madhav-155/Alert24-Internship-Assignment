@@ -76,4 +76,21 @@ src/
 - TypeScript ensures type safety across components
 - Deterministic validation logic with clear error boundaries
 - CSS utility classes eliminate inline styles for maintainability
-- Accessible form controls with proper labels and ARIA attributes
+- Accessible form controls with proper labels
+
+## Application Logic
+
+- State: Managed in [src/App.tsx](src/App.tsx) with customer, travellers, coupon, and modal state. Totals recalc on any change.
+- Pricing: Pure functions in [src/pricing.ts](src/pricing.ts) compute:
+  - Ticket $T = 1000 \times n$
+  - GST $G = 0.18 \times T$
+  - Life Jackets $L = 100 \times n$
+  - Coupon $C$ by code (NEW10, NEW20) and $n$
+  - Payable $P = (T + G + L) - C$
+- Validation: Rules implemented in [src/utils.ts](src/utils.ts) for name, phone (10 digits), future date, traveller name, and age ≥ 1; blocks checkout until valid.
+- Components:
+  - [src/components/TravellerItem.tsx](src/components/TravellerItem.tsx): per-traveller inputs and validation.
+  - [src/components/PriceSummary.tsx](src/components/PriceSummary.tsx): live breakdown of $T, G, L, C, P$.
+  - [src/components/ThumbprintModal.tsx](src/components/ThumbprintModal.tsx): simulated thumbprint confirmation before payment.
+- Coupons: NEW10 requires $n \ge 2$; NEW20 requires $n \ge 4$; only one coupon allowed.
+- UX: Mobile-first styling in [src/styles.css](src/styles.css), past dates disabled, numeric-only phone input, clear errors.
